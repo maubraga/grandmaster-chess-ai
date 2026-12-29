@@ -1,0 +1,4 @@
+const http=require('http');
+const rooms=[];
+const send=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type'});res.end(JSON.stringify(data))};
+const server=http.createServer((req,res)=>{if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET,POST'});return res.end()}if(req.url==='/rooms'&&req.method==='GET')return send(res,200,rooms);if(req.url==='/rooms'&&req.method==='POST'){let body='';req.on('data',d=>body+=d);req.on('end',()=>{const data=JSON.parse(body||'{}');const room={name:data.name||'Jogador',code:'GM-'+Math.random().toString(36).slice(2,7).toUpperCase(),time:'10 min',createdAt:Date.now()};rooms.push(room);send(res,201,room)});return}send(res,404,{error:'Not found'})});server.listen(process.env.PORT||10000);
