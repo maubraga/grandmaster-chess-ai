@@ -33,4 +33,4 @@ let onlineGame=false, onlineAlert=false;
 function enterOnlineArena(room){onlineGame=true;document.querySelector('.board-head strong').textContent='Partida X1';document.querySelector('#roomBtn').textContent='Partida X1';document.querySelectorAll('.mode').forEach(x=>x.classList.remove('selected'));toast('Partida X1 iniciada com '+room.players.map(p=>p.name).join(' vs '));}
 document.addEventListener('click',e=>{const b=e.target.closest('.joinRoom');if(!b)return;ownRoomCode=b.dataset.code;setTimeout(()=>{const title=document.querySelector('#onlineModal h2');if(title)title.textContent='Arena de espera';},100);});
 setInterval(async()=>{if(!ownRoomCode)return;try{const room=await fetch(API_BASE+'/rooms/'+ownRoomCode).then(r=>r.json());if(room.status==='started'&&!onlineGame){enterOnlineArena(room);document.querySelector('#onlineModal').classList.remove('open');}}catch(e){}},2000);
-</script></body></html>
+</script><script>setInterval(async()=>{if(document.querySelector('#onlineModal')?.classList.contains('open')&&!ownRoomCode)await renderRooms()},3000);</script></body></html>
